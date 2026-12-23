@@ -606,6 +606,223 @@
             border-color: var(--border-focus);
         }
 
+        /* Multi-Select Dropdowns */
+        .multi-select {
+            position: relative;
+            display: inline-block;
+        }
+
+        .ms-trigger {
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            color: var(--text-main);
+            padding: 8px 12px;
+            font-size: 13px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            min-width: 220px;
+            max-width: 340px;
+            transition: border-color 0.2s ease, background 0.2s ease;
+            user-select: none;
+        }
+
+        .ms-trigger:hover, .ms-trigger.open {
+            border-color: var(--border-focus);
+            background: #131c2e;
+        }
+
+        .ms-trigger-text {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            text-align: left;
+            flex: 1;
+        }
+
+        .ms-count-badge {
+            background: rgba(59, 130, 246, 0.25);
+            color: #93c5fd;
+            border: 1px solid rgba(59, 130, 246, 0.45);
+            border-radius: 9999px;
+            padding: 1px 7px;
+            font-size: 11px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .ms-caret {
+            color: var(--text-muted);
+            font-size: 10px;
+            flex-shrink: 0;
+            transition: transform 0.15s ease;
+        }
+
+        .ms-trigger.open .ms-caret {
+            transform: rotate(180deg);
+        }
+
+        .ms-menu {
+            display: none;
+            position: absolute;
+            top: calc(100% + 6px);
+            left: 0;
+            min-width: 280px;
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: var(--radius-md);
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65);
+            z-index: 120;
+            padding: 6px;
+        }
+
+        .ms-menu.open {
+            display: block;
+            animation: fadeInDown 0.14s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .ms-menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 6px 8px 8px;
+            border-bottom: 1px solid #1e293b;
+            margin-bottom: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .ms-action-link {
+            background: transparent;
+            border: none;
+            color: #60a5fa;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        .ms-action-link:hover {
+            background: rgba(59, 130, 246, 0.15);
+            color: #93c5fd;
+        }
+
+        .ms-option {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 8px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            color: #e2e8f0;
+            transition: background 0.12s ease;
+            user-select: none;
+        }
+        .ms-option:hover {
+            background: rgba(59, 130, 246, 0.14);
+        }
+        .ms-option.selected {
+            background: rgba(37, 99, 235, 0.18);
+            color: #ffffff;
+        }
+
+        .ms-option-left {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            flex: 1;
+        }
+
+        .ms-option input[type="checkbox"] {
+            accent-color: #3b82f6;
+            width: 15px;
+            height: 15px;
+            cursor: pointer;
+            margin: 0;
+        }
+
+        .ms-order-badge {
+            background: #2563eb;
+            color: #ffffff;
+            border-radius: 4px;
+            padding: 1px 6px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .ms-menu-footer {
+            border-top: 1px solid #1e293b;
+            margin-top: 4px;
+            padding: 7px 8px 4px;
+            font-size: 11px;
+            color: #64748b;
+            line-height: 1.35;
+        }
+
+        /* Active Filter & Sort Chips Bar */
+        .active-chips-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            padding: 10px 14px;
+            margin-bottom: 14px;
+            background: rgba(15, 23, 42, 0.75);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            font-size: 12px;
+        }
+
+        .active-chips-label {
+            color: #94a3b8;
+            font-weight: 600;
+            margin-right: 4px;
+        }
+
+        .active-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid rgba(59, 130, 246, 0.4);
+            background: rgba(37, 99, 235, 0.16);
+            color: #bfdbfe;
+        }
+        .active-chip.filter-chip {
+            border-color: rgba(16, 185, 129, 0.4);
+            background: rgba(16, 185, 129, 0.15);
+            color: #a7f3d0;
+        }
+        .active-chip button {
+            background: transparent;
+            border: none;
+            color: inherit;
+            cursor: pointer;
+            font-size: 13px;
+            line-height: 1;
+            padding: 0 2px;
+            opacity: 0.8;
+        }
+        .active-chip button:hover {
+            opacity: 1;
+        }
+
         /* Results Table View */
         .table-wrapper {
             background: var(--bg-card);
@@ -1140,6 +1357,14 @@
                         </select>
                     </div>
 
+                    <div style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-muted)">
+                        <span>Supplier:</span>
+                        <select id="supplier-mode-select" class="select-input" title="Prioritize Choice & high-sales suppliers among matching products">
+                            <option value="choice_first" selected>★ Choice & Best Match</option>
+                            <option value="visual_only">Strict Visual Match Only</option>
+                        </select>
+                    </div>
+
                     <button class="btn btn-accent btn-lg" id="run-btn" onclick="startResearch()">
                         <span>🚀</span> Run Turbo Visual Search
                     </button>
@@ -1204,21 +1429,34 @@
             <!-- Toolbar Filters -->
             <div class="results-toolbar">
                 <div class="toolbar-left">
-                    <select id="sort-select" class="select-input" onchange="filterAndSortTable()">
-                        <option value="listed_desc">Sort: Most Recently Listed</option>
-                        <option value="score_desc">Sort: Best Visual Match %</option>
-                        <option value="sold_desc">Sort: Most Sold</option>
-                        <option value="spread_desc">Sort: Highest Profit Spread</option>
-                        <option value="price_asc">Sort: Price Low to High</option>
-                        <option value="price_desc">Sort: Price High to Low</option>
-                    </select>
+                    <!-- Multi-Select Sort & Combined Priority -->
+                    <div class="multi-select" id="sort-multiselect">
+                        <button type="button" class="ms-trigger" id="sort-ms-trigger" onclick="toggleMultiSelect('sort', event)">
+                            <span class="ms-trigger-text" id="sort-ms-label">Sort: Most Recently Listed</span>
+                            <span class="ms-count-badge" id="sort-ms-badge" style="display:none">1</span>
+                            <span class="ms-caret">▼</span>
+                        </button>
+                        <div class="ms-menu" id="sort-ms-menu" onclick="event.stopPropagation()">
+                            <div class="ms-menu-header">
+                                <span>Multi-Sort / Combine</span>
+                                <div style="display:flex; gap:4px">
+                                    <button type="button" class="ms-action-link" onclick="clearSortOptions()">Clear</button>
+                                    <button type="button" class="ms-action-link" onclick="resetSortOptions()">Default</button>
+                                </div>
+                            </div>
+                            <div id="sort-ms-options"></div>
+                            <div class="ms-menu-footer">
+                                Select 1 for standard sort, or select 2+ (e.g. Best Match % + Most Sold) to rank by combined score.
+                            </div>
+                        </div>
+                    </div>
 
                     <input 
                         type="text" 
                         id="include-keyword" 
                         class="search-input" 
                         placeholder="Search title or seller keyword..." 
-                        oninput="filterAndSortTable()"
+                        oninput="debouncedFilterAndSort()"
                     >
 
                     <input 
@@ -1227,15 +1465,27 @@
                         class="search-input" 
                         placeholder="Exclude keywords (comma separated)..." 
                         style="background: #251216; border-color: #7f1d1d; color: #fca5a5"
-                        oninput="filterAndSortTable()"
+                        oninput="debouncedFilterAndSort()"
                     >
 
-                    <select id="filter-preset" class="select-input" onchange="filterAndSortTable()">
-                        <option value="all">Filter: All Listings</option>
-                        <option value="ali_70">Filter: Only 70%+ AliExpress Matches</option>
-                        <option value="sold_only">Filter: Only With Sold Data</option>
-                        <option value="profitable_only">Filter: Profitable Spread (> 0)</option>
-                    </select>
+                    <!-- Multi-Select Filter -->
+                    <div class="multi-select" id="filter-multiselect">
+                        <button type="button" class="ms-trigger" id="filter-ms-trigger" onclick="toggleMultiSelect('filter', event)">
+                            <span class="ms-trigger-text" id="filter-ms-label">Filter: All Listings</span>
+                            <span class="ms-count-badge" id="filter-ms-badge" style="display:none">0</span>
+                            <span class="ms-caret">▼</span>
+                        </button>
+                        <div class="ms-menu" id="filter-ms-menu" onclick="event.stopPropagation()">
+                            <div class="ms-menu-header">
+                                <span>Multi-Filter Criteria</span>
+                                <button type="button" class="ms-action-link" onclick="clearFilterOptions()">Clear All</button>
+                            </div>
+                            <div id="filter-ms-options"></div>
+                            <div class="ms-menu-footer">
+                                Combine multiple filters together (items must match all checked conditions).
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="toolbar-right">
@@ -1253,6 +1503,9 @@
                     </button>
                 </div>
             </div>
+
+            <!-- Active Combined Sort & Filter Chips -->
+            <div id="active-chips-bar" class="active-chips-bar" style="display: none"></div>
 
             <!-- Interactive Results Table -->
             <div class="table-wrapper">
@@ -1786,6 +2039,7 @@ https://www.ebay.co.uk/itm/196612847952 0 sold`;
             loadCredentialsFromCookies();
             checkModelStatus();
             checkForSavedSession();
+            initMultiSelects();
         });
 
         function loadCredentialsFromCookies() {
@@ -2015,15 +2269,21 @@ https://www.ebay.co.uk/itm/196612847952 0 sold`;
             document.getElementById('image-modal').style.display = 'none';
         }
 
-        // Log entry helper
+        // Log entry helper (caps DOM nodes for multi-hundred-batch runs)
         function appendLog(msg) {
             const box = document.getElementById('log-box');
+            if (!box) return;
             const el = document.createElement('div');
             el.className = 'log-entry';
             const timeStr = new Date().toLocaleTimeString();
             el.innerText = `[${timeStr}] ${msg}`;
             box.appendChild(el);
-            box.scrollTop = box.scrollHeight;
+            while (box.childElementCount > 250) {
+                box.removeChild(box.firstElementChild);
+            }
+            if (!document.hidden) {
+                box.scrollTop = box.scrollHeight;
+            }
         }
 
         function updateProgress(pct, statusText) {
@@ -2032,14 +2292,239 @@ https://www.ebay.co.uk/itm/196612847952 0 sold`;
             document.getElementById('progress-status-text').innerText = statusText;
         }
 
-        // Research State & Control Flags
+        // Research State & Background Worker Flags
+        const ORIGINAL_DOC_TITLE = document.title;
         let isResearchRunning = false;
         let isResearchPaused = false;
         let shouldStopResearch = false;
+        let activeResearchWorker = null;
+        let hasPendingTableRender = false;
+        let releaseWebLock = null;
+
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) {
+                if (hasPendingTableRender && latestResults.length > 0) {
+                    hasPendingTableRender = false;
+                    renderDashboard(latestResults, latestSummary, false);
+                }
+                const box = document.getElementById('log-box');
+                if (box) box.scrollTop = box.scrollHeight;
+                if (!isResearchRunning) {
+                    document.title = ORIGINAL_DOC_TITLE;
+                }
+            }
+        });
+
+        function acquireBackgroundWorkLock() {
+            if (!navigator.locks || !navigator.locks.request) return;
+            try {
+                navigator.locks.request('sitecap_turbo_research_lock', () => {
+                    return new Promise((resolve) => {
+                        releaseWebLock = resolve;
+                    });
+                }).catch(() => {});
+            } catch (e) {
+                // Ignore if locks unavailable
+            }
+        }
+
+        function freeBackgroundWorkLock() {
+            if (typeof releaseWebLock === 'function') {
+                try { releaseWebLock(); } catch (e) {}
+                releaseWebLock = null;
+            }
+        }
+
+        function buildResearchWorkerBlobUrl() {
+            const workerSource = `
+                let paused = false;
+                let stopped = false;
+                let resumeResolver = null;
+
+                function waitMs(ms) {
+                    return new Promise(resolve => setTimeout(resolve, ms));
+                }
+
+                function waitWhilePaused() {
+                    if (!paused || stopped) return Promise.resolve();
+                    return new Promise(resolve => {
+                        resumeResolver = resolve;
+                    });
+                }
+
+                self.onmessage = async (event) => {
+                    const msg = event.data || {};
+                    if (msg.type === 'PAUSE') {
+                        paused = true;
+                        return;
+                    }
+                    if (msg.type === 'RESUME') {
+                        paused = false;
+                        if (resumeResolver) {
+                            const r = resumeResolver;
+                            resumeResolver = null;
+                            r();
+                        }
+                        return;
+                    }
+                    if (msg.type === 'STOP') {
+                        stopped = true;
+                        paused = false;
+                        if (resumeResolver) {
+                            const r = resumeResolver;
+                            resumeResolver = null;
+                            r();
+                        }
+                        return;
+                    }
+                    if (msg.type !== 'START') return;
+
+                    paused = false;
+                    stopped = false;
+                    const {
+                        apiRunUrl,
+                        batches,
+                        country,
+                        creds,
+                        supplierMode
+                    } = msg.payload;
+
+                    const totalBatches = batches.length;
+
+                    for (let b = 0; b < totalBatches; b++) {
+                        if (stopped) {
+                            self.postMessage({ type: 'STOPPED' });
+                            return;
+                        }
+                        if (paused) {
+                            await waitWhilePaused();
+                        }
+                        if (stopped) {
+                            self.postMessage({ type: 'STOPPED' });
+                            return;
+                        }
+
+                        const currentBatchNum = b + 1;
+                        const batchLines = batches[b];
+                        self.postMessage({
+                            type: 'BATCH_START',
+                            batchNum: currentBatchNum,
+                            totalBatches,
+                            count: batchLines.length
+                        });
+
+                        let data = null;
+                        let respOk = false;
+                        let attempt = 0;
+                        const maxAttempts = 2;
+                        let fatalErr = null;
+
+                        while (attempt < maxAttempts && !data && !stopped) {
+                            attempt++;
+                            try {
+                                const resp = await fetch(apiRunUrl, {
+                                    method: 'POST',
+                                    headers: { 'Content-Type': 'application/json' },
+                                    body: JSON.stringify({
+                                        links: batchLines.join('\\n'),
+                                        country: country,
+                                        ebay_client_id: creds.ebay_client_id,
+                                        ebay_cert_id: creds.ebay_cert_id,
+                                        ali_key: creds.ali_key,
+                                        ali_secret: creds.ali_secret,
+                                        ali_token: creds.ali_token,
+                                        supplier_mode: supplierMode,
+                                        batch_info: { batch: currentBatchNum, total_batches: totalBatches }
+                                    })
+                                });
+
+                                respOk = resp.ok;
+                                const text = await resp.text();
+                                try {
+                                    data = JSON.parse(text);
+                                } catch (parseErr) {
+                                    if (resp.status === 504 || text.includes('504') || text.includes('FUNCTION_INVOCATION_TIMEOUT')) {
+                                        if (attempt < maxAttempts) {
+                                            self.postMessage({
+                                                type: 'LOG',
+                                                message: '[Batch ' + currentBatchNum + '] Serverless timeout (504). Retrying once in 2s...'
+                                            });
+                                            await waitMs(2000);
+                                            continue;
+                                        }
+                                        fatalErr = 'Batch ' + currentBatchNum + ' timed out on Vercel (504). Try selecting Batch Size: 10 in the dropdown.';
+                                        break;
+                                    }
+                                    fatalErr = 'Server returned HTTP ' + resp.status + ': ' + text.slice(0, 100) + '...';
+                                    break;
+                                }
+
+                                if (!respOk || !data.success) {
+                                    const errMsg = (data && data.message) || ('Error in batch ' + currentBatchNum);
+                                    const low = errMsg.toLowerCase();
+                                    if (low.includes('token') || low.includes('unauthorized') || low.includes('cert_id')) {
+                                        self.postMessage({
+                                            type: 'AUTH_ERROR',
+                                            batchNum: currentBatchNum,
+                                            message: errMsg,
+                                            logs: (data && data.logs) || []
+                                        });
+                                        return;
+                                    }
+                                    self.postMessage({
+                                        type: 'BATCH_WARN',
+                                        batchNum: currentBatchNum,
+                                        message: errMsg
+                                    });
+                                }
+                            } catch (fetchErr) {
+                                if (attempt < maxAttempts && (fetchErr.message.includes('504') || fetchErr.message.includes('Failed to fetch') || fetchErr.message.includes('NetworkError'))) {
+                                    self.postMessage({
+                                        type: 'LOG',
+                                        message: '[Batch ' + currentBatchNum + '] Network glitch / timeout. Retrying in 2s...'
+                                    });
+                                    await waitMs(2000);
+                                    continue;
+                                }
+                                fatalErr = fetchErr.message || 'Network error';
+                                break;
+                            }
+                        }
+
+                        if (fatalErr) {
+                            self.postMessage({
+                                type: 'BATCH_ERROR',
+                                batchNum: currentBatchNum,
+                                message: fatalErr
+                            });
+                        } else if (data) {
+                            self.postMessage({
+                                type: 'BATCH_RESULT',
+                                batchNum: currentBatchNum,
+                                totalBatches,
+                                items: data.results || data.items || [],
+                                logs: data.logs || []
+                            });
+                        }
+
+                        if (b < totalBatches - 1 && !stopped) {
+                            await waitMs(300);
+                        }
+                    }
+
+                    self.postMessage({ type: stopped ? 'STOPPED' : 'COMPLETE' });
+                };
+            `;
+            const blob = new Blob([workerSource], { type: 'application/javascript' });
+            return URL.createObjectURL(blob);
+        }
 
         function togglePauseResearch() {
             if (!isResearchRunning) return;
             isResearchPaused = !isResearchPaused;
+            if (activeResearchWorker) {
+                activeResearchWorker.postMessage({ type: isResearchPaused ? 'PAUSE' : 'RESUME' });
+            }
             const pauseBtn = document.getElementById('pause-btn');
             if (isResearchPaused) {
                 pauseBtn.innerHTML = '<span>▶️</span> Resume';
@@ -2058,6 +2543,9 @@ https://www.ebay.co.uk/itm/196612847952 0 sold`;
         function stopResearch() {
             if (!isResearchRunning) return;
             shouldStopResearch = true;
+            if (activeResearchWorker) {
+                activeResearchWorker.postMessage({ type: 'STOP' });
+            }
             appendLog('Stopping research... All currently processed items will be kept.');
             showToast('Stopping', 'Stopping research. Processed items are preserved.', 'warning');
         }
@@ -2094,7 +2582,19 @@ https://www.ebay.co.uk/itm/196612847952 0 sold`;
             return validLines;
         }
 
-        // Run Research Routine with Client-Side Chunking
+        function updateKpisOnly(results, summary) {
+            document.getElementById('results-section').style.display = 'block';
+            document.getElementById('kpi-total').innerText = results.length;
+            document.getElementById('kpi-links-count').innerText = `From ${summary.total_links || results.length} links`;
+            document.getElementById('kpi-matches-70').innerText = summary.matches_70_plus || 0;
+            const currSymbol = results.length > 0 ? results[0].curr : '$';
+            document.getElementById('kpi-avg-spread').innerText = `${currSymbol}${(summary.avg_spread || 0).toFixed(2)}`;
+            document.getElementById('kpi-hot-sellers').innerText = summary.hot_items || 0;
+            document.getElementById('kpi-elapsed').innerText = `${summary.elapsed_seconds || 0}s`;
+            document.getElementById('kpi-target-mkt').innerText = `Market: ${summary.country || currentCountry}`;
+        }
+
+        // Run Research Routine with Unthrottled Background Web Worker Chunking
         async function startResearch() {
             const rawText = document.getElementById('links-textarea').value.trim();
             if (!rawText) {
@@ -2118,6 +2618,7 @@ https://www.ebay.co.uk/itm/196612847952 0 sold`;
 
             const batchSizeSelect = document.getElementById('batch-size-select');
             const batchSize = parseInt(batchSizeSelect ? batchSizeSelect.value : '15') || 15;
+            const supplierMode = document.getElementById('supplier-mode-select')?.value || 'choice_first';
 
             // Partition into batches to prevent Vercel 504 serverless timeouts
             const batches = [];
@@ -2131,9 +2632,15 @@ https://www.ebay.co.uk/itm/196612847952 0 sold`;
             const stopBtn = document.getElementById('stop-btn');
             const badge = document.getElementById('progress-batch-badge');
 
+            if (activeResearchWorker) {
+                try { activeResearchWorker.terminate(); } catch (e) {}
+                activeResearchWorker = null;
+            }
+
             isResearchRunning = true;
             isResearchPaused = false;
             shouldStopResearch = false;
+            hasPendingTableRender = false;
 
             runBtn.disabled = true;
             runBtn.style.display = 'none';
@@ -2154,18 +2661,154 @@ https://www.ebay.co.uk/itm/196612847952 0 sold`;
                 badge.innerText = `Batch 1/${batches.length}`;
             }
 
-            updateProgress(5, `Starting research across ${validLines.length} items (${batches.length} batches)...`);
+            updateProgress(5, `Starting background-safe research across ${validLines.length} items (${batches.length} batches)...`);
             appendLog(`Starting research on ${currentCountry} marketplace... ${validLines.length} unique items across ${batches.length} batch(es) (Batch size: ${batchSize}).`);
 
-            const startTime = Date.now();
-            let hasCriticalAuthError = false;
+            acquireBackgroundWorkLock();
 
+            const startTime = Date.now();
+            const apiRunUrl = new URL('/ebay-research/api/run/', window.location.origin).href;
+
+            async function finishRun(reasonText) {
+                isResearchRunning = false;
+                runBtn.disabled = false;
+                runBtn.style.display = 'inline-flex';
+                pauseBtn.style.display = 'none';
+                stopBtn.style.display = 'none';
+                hasPendingTableRender = false;
+                freeBackgroundWorkLock();
+
+                if (activeResearchWorker) {
+                    try { activeResearchWorker.terminate(); } catch (e) {}
+                    activeResearchWorker = null;
+                }
+
+                if (latestResults.length > 0) {
+                    updateProgress(100, `Complete! Processed ${latestResults.length} items.`);
+                    renderDashboard(latestResults, latestSummary, false);
+                    await saveCompletedSessionToHistory();
+                    document.title = `✓ Done (${latestResults.length}) - ${ORIGINAL_DOC_TITLE}`;
+                    if (reasonText !== 'AUTH_ERROR') {
+                        showToast('Research Complete!', `Successfully processed ${latestResults.length} items with ${latestSummary.matches_70_plus} visual matches! Auto-saved to history.`, 'success');
+                    }
+                } else {
+                    updateProgress(100, 'Process ended.');
+                    document.title = ORIGINAL_DOC_TITLE;
+                }
+            }
+
+            function handleBatchItems(batchItems, batchLogs, batchNum, totalBatches) {
+                if (batchItems && batchItems.length) {
+                    latestResults.push(...batchItems);
+                }
+                if (batchLogs && batchLogs.length) {
+                    batchLogs.forEach(l => appendLog(l));
+                }
+
+                const elapsedSec = ((Date.now() - startTime) / 1000).toFixed(1);
+                const matches70 = latestResults.filter(r => (r.top3 && r.top3.length && r.top3[0].score >= 70)).length;
+                const hotItems = latestResults.filter(r => (r.sold && r.sold >= 5)).length;
+                const spreads = latestResults.map(r => r.spread).filter(v => v !== null && !isNaN(v));
+                const avgSpread = spreads.length ? (spreads.reduce((a, b) => a + b, 0) / spreads.length) : 0;
+
+                latestSummary = {
+                    total_links: validLines.length,
+                    unique_items: latestResults.length,
+                    loaded_items: latestResults.length,
+                    matches_70_plus: matches70,
+                    avg_spread: avgSpread,
+                    hot_items: hotItems,
+                    elapsed_seconds: elapsedSec,
+                    country: currentCountry
+                };
+
+                const pctDone = Math.max(5, Math.round((batchNum / totalBatches) * 100));
+                document.title = `[${pctDone}%] Batch ${batchNum}/${totalBatches} (${latestResults.length} items)`;
+
+                if (latestResults.length > 0) {
+                    autoSaveActiveSession();
+                    // Avoid costly DOM table rebuilds while tab is minimized/hidden on large runs; catch up on focus or completion
+                    if (document.hidden && latestResults.length > 120) {
+                        updateKpisOnly(latestResults, latestSummary);
+                        hasPendingTableRender = true;
+                    } else {
+                        hasPendingTableRender = false;
+                        renderDashboard(latestResults, latestSummary, batchNum === 1 && !document.hidden);
+                    }
+                }
+            }
+
+            // Primary path: Dedicated Web Worker (immune to Chrome/Edge background tab timer throttling)
+            if (window.Worker && window.Blob) {
+                let workerUrl = null;
+                try {
+                    workerUrl = buildResearchWorkerBlobUrl();
+                    const worker = new Worker(workerUrl);
+                    activeResearchWorker = worker;
+                    URL.revokeObjectURL(workerUrl);
+
+                    worker.onmessage = async (event) => {
+                        const msg = event.data || {};
+                        if (msg.type === 'BATCH_START') {
+                            const pct = Math.max(5, Math.round(((msg.batchNum - 1) / msg.totalBatches) * 100));
+                            updateProgress(pct, `Processing Batch ${msg.batchNum} of ${msg.totalBatches} (${msg.count} items)...`);
+                            if (badge) badge.innerText = `Batch ${msg.batchNum}/${msg.totalBatches}`;
+                            document.title = `[${pct}%] Batch ${msg.batchNum}/${msg.totalBatches} - Sitecap`;
+                            appendLog(`[Batch ${msg.batchNum}/${msg.totalBatches}] Processing ${msg.count} items...`);
+                        } else if (msg.type === 'LOG') {
+                            appendLog(msg.message);
+                        } else if (msg.type === 'BATCH_WARN') {
+                            appendLog(`[Batch ${msg.batchNum} Warning] ${msg.message}`);
+                            showToast(`Batch ${msg.batchNum} Notice`, msg.message, 'warning');
+                        } else if (msg.type === 'BATCH_ERROR') {
+                            appendLog(`[Batch ${msg.batchNum} Error] ${msg.message}`);
+                            showToast(`Batch ${msg.batchNum} Failed`, msg.message, 'danger');
+                        } else if (msg.type === 'BATCH_RESULT') {
+                            handleBatchItems(msg.items, msg.logs, msg.batchNum, msg.totalBatches);
+                        } else if (msg.type === 'AUTH_ERROR') {
+                            if (msg.logs) msg.logs.forEach(l => appendLog(l));
+                            appendLog(`[Batch ${msg.batchNum} Warning] ${msg.message}`);
+                            showToast('Credential Error', msg.message, 'danger', {
+                                label: 'Change Tokens Now',
+                                onClick: 'openSettingsModal()'
+                            });
+                            await finishRun('AUTH_ERROR');
+                        } else if (msg.type === 'STOPPED') {
+                            appendLog(`Research stopped by user. Kept ${latestResults.length} processed items.`);
+                            await finishRun('STOPPED');
+                        } else if (msg.type === 'COMPLETE') {
+                            await finishRun('COMPLETE');
+                        }
+                    };
+
+                    worker.onerror = async (err) => {
+                        appendLog(`Background worker error: ${err.message || 'Falling back...'}`);
+                        await finishRun('ERROR');
+                    };
+
+                    worker.postMessage({
+                        type: 'START',
+                        payload: {
+                            apiRunUrl,
+                            batches,
+                            country: currentCountry,
+                            creds,
+                            supplierMode
+                        }
+                    });
+                    return;
+                } catch (workerErr) {
+                    if (workerUrl) try { URL.revokeObjectURL(workerUrl); } catch (e) {}
+                    appendLog(`Worker unavailable (${workerErr.message}); running inline mode.`);
+                }
+            }
+
+            // Fallback path if Web Workers are unavailable
             for (let b = 0; b < batches.length; b++) {
                 if (shouldStopResearch) {
                     appendLog(`Research stopped by user. Kept ${latestResults.length} processed items.`);
                     break;
                 }
-
                 while (isResearchPaused && !shouldStopResearch) {
                     await new Promise(r => setTimeout(r, 250));
                 }
@@ -2178,17 +2821,17 @@ https://www.ebay.co.uk/itm/196612847952 0 sold`;
                 const pct = Math.max(5, Math.round((b / totalBatches) * 100));
                 updateProgress(pct, `Processing Batch ${currentBatchNum} of ${totalBatches} (${batchLines.length} items)...`);
                 if (badge) badge.innerText = `Batch ${currentBatchNum}/${totalBatches}`;
-
                 appendLog(`[Batch ${currentBatchNum}/${totalBatches}] Processing ${batchLines.length} items...`);
 
                 let data = null;
                 let attempt = 0;
                 const maxAttempts = 2;
+                let hasAuthErr = false;
 
                 while (attempt < maxAttempts && !data) {
                     attempt++;
                     try {
-                        const resp = await fetch('/ebay-research/api/run/', {
+                        const resp = await fetch(apiRunUrl, {
                             method: 'POST',
                             headers: { 'Content-Type': 'application/json' },
                             body: JSON.stringify({
@@ -2199,6 +2842,7 @@ https://www.ebay.co.uk/itm/196612847952 0 sold`;
                                 ali_key: creds.ali_key,
                                 ali_secret: creds.ali_secret,
                                 ali_token: creds.ali_token,
+                                supplier_mode: supplierMode,
                                 batch_info: { batch: currentBatchNum, total_batches: totalBatches }
                             })
                         });
@@ -2221,19 +2865,17 @@ https://www.ebay.co.uk/itm/196612847952 0 sold`;
                         if (!resp.ok || !data.success) {
                             const errMsg = (data && data.message) || `Error in batch ${currentBatchNum}`;
                             appendLog(`[Batch ${currentBatchNum} Warning] ${errMsg}`);
-
                             if (errMsg.toLowerCase().includes('token') || errMsg.toLowerCase().includes('unauthorized') || errMsg.toLowerCase().includes('cert_id')) {
                                 showToast('Credential Error', errMsg, 'danger', {
                                     label: 'Change Tokens Now',
                                     onClick: 'openSettingsModal()'
                                 });
-                                hasCriticalAuthError = true;
+                                hasAuthErr = true;
                                 break;
                             } else {
                                 showToast(`Batch ${currentBatchNum} Notice`, errMsg, 'warning');
                             }
                         }
-
                     } catch (fetchErr) {
                         if (attempt < maxAttempts && (fetchErr.message.includes('504') || fetchErr.message.includes('Failed to fetch'))) {
                             appendLog(`[Batch ${currentBatchNum}] Network glitch / timeout. Retrying in 2s...`);
@@ -2246,79 +2888,26 @@ https://www.ebay.co.uk/itm/196612847952 0 sold`;
                     }
                 }
 
-                if (hasCriticalAuthError) {
-                    break;
+                if (hasAuthErr) {
+                    await finishRun('AUTH_ERROR');
+                    return;
                 }
 
-                // Process returned items
-                const batchItems = (data && (data.results || data.items)) || [];
-                if (batchItems.length) {
-                    latestResults.push(...batchItems);
-                }
-                if (data && data.logs && data.logs.length) {
-                    data.logs.forEach(l => appendLog(l));
+                if (data) {
+                    handleBatchItems(data.results || data.items || [], data.logs || [], currentBatchNum, totalBatches);
                 }
 
-                // Calculate cumulative summary
-                const elapsedSec = ((Date.now() - startTime) / 1000).toFixed(1);
-                const matches70 = latestResults.filter(r => (r.top3 && r.top3.length && r.top3[0].score >= 70)).length;
-                const hotItems = latestResults.filter(r => (r.sold && r.sold >= 5)).length;
-                const spreads = latestResults.map(r => r.spread).filter(v => v !== null && !isNaN(v));
-                const avgSpread = spreads.length ? (spreads.reduce((a, b) => a + b, 0) / spreads.length) : 0;
-
-                latestSummary = {
-                    total_links: validLines.length,
-                    unique_items: latestResults.length,
-                    loaded_items: latestResults.length,
-                    matches_70_plus: matches70,
-                    avg_spread: avgSpread,
-                    hot_items: hotItems,
-                    elapsed_seconds: elapsedSec,
-                    country: currentCountry
-                };
-
-                // Live stream to dashboard
-                if (latestResults.length > 0) {
-                    renderDashboard(latestResults, latestSummary, b === 0);
-                    autoSaveActiveSession();
-                }
-
-                // Small pause between batches to avoid API frequency thresholds
                 if (b < batches.length - 1 && !shouldStopResearch) {
-                    await new Promise(r => setTimeout(r, 350));
+                    await new Promise(r => setTimeout(r, 300));
                 }
             }
 
-            // Cleanup & wrap up
-            isResearchRunning = false;
-            runBtn.disabled = false;
-            runBtn.style.display = 'inline-flex';
-            pauseBtn.style.display = 'none';
-            stopBtn.style.display = 'none';
-
-            if (latestResults.length > 0) {
-                updateProgress(100, `Complete! Processed ${latestResults.length} items.`);
-                renderDashboard(latestResults, latestSummary, false);
-                await saveCompletedSessionToHistory();
-                showToast('Research Complete!', `Successfully processed ${latestResults.length} items with ${latestSummary.matches_70_plus} visual matches! Auto-saved to history.`, 'success');
-            } else {
-                updateProgress(100, 'Process ended.');
-            }
+            await finishRun('COMPLETE');
         }
 
         // Render Dashboard
         function renderDashboard(results, summary, shouldScroll = true) {
-            document.getElementById('results-section').style.display = 'block';
-
-            // KPI stats
-            document.getElementById('kpi-total').innerText = results.length;
-            document.getElementById('kpi-links-count').innerText = `From ${summary.total_links || results.length} links`;
-            document.getElementById('kpi-matches-70').innerText = summary.matches_70_plus || 0;
-            const currSymbol = results.length > 0 ? results[0].curr : '$';
-            document.getElementById('kpi-avg-spread').innerText = `${currSymbol}${(summary.avg_spread || 0).toFixed(2)}`;
-            document.getElementById('kpi-hot-sellers').innerText = summary.hot_items || 0;
-            document.getElementById('kpi-elapsed').innerText = `${summary.elapsed_seconds || 0}s`;
-            document.getElementById('kpi-target-mkt').innerText = `Market: ${summary.country || currentCountry}`;
+            updateKpisOnly(results, summary);
 
             // Populate Table
             filterAndSortTable();
@@ -2329,60 +2918,458 @@ https://www.ebay.co.uk/itm/196612847952 0 sold`;
             }
         }
 
-        // Filter and Sort Table
-        function filterAndSortTable() {
-            const tbody = document.getElementById('table-body');
-            tbody.innerHTML = '';
+        // ==========================================
+        // Multi-Select Sort & Filter Engine
+        // ==========================================
+        const SORT_OPTIONS = [
+            { value: 'listed_desc', label: 'Most Recently Listed', shortLabel: 'Recent' },
+            { value: 'score_desc', label: 'Best Visual Match %', shortLabel: 'Best Match %' },
+            { value: 'sold_desc', label: 'Most Sold', shortLabel: 'Most Sold' },
+            { value: 'spread_desc', label: 'Highest Profit Spread', shortLabel: 'Best Spread' },
+            { value: 'price_asc', label: 'Price: Low to High', shortLabel: 'Price Low→High' },
+            { value: 'price_desc', label: 'Price: High to Low', shortLabel: 'Price High→Low' }
+        ];
 
-            const sortMode = document.getElementById('sort-select').value;
-            const includeKeyword = document.getElementById('include-keyword').value.toLowerCase().trim();
-            const excludeKeywords = document.getElementById('exclude-keyword').value.toLowerCase().split(',').map(s => s.trim()).filter(Boolean);
-            const presetFilter = document.getElementById('filter-preset').value;
+        const FILTER_OPTIONS = [
+            { value: 'ali_70', label: '70%+ Visual Match', shortLabel: '70%+ Match' },
+            { value: 'ali_80', label: '80%+ High Visual Match', shortLabel: '80%+ Match' },
+            { value: 'sold_only', label: 'Only With Sold Data', shortLabel: 'Has Sold' },
+            { value: 'hot_5', label: 'Hot Selling (≥ 5 Sold)', shortLabel: '≥ 5 Sold' },
+            { value: 'profitable_only', label: 'Profitable Spread (> 0)', shortLabel: 'Profit > 0' },
+            { value: 'trusted_only', label: 'Choice / Top Seller (★)', shortLabel: 'Choice/Top' },
+            { value: 'has_ali', label: 'Has AliExpress Match', shortLabel: 'Matched' }
+        ];
 
-            // Make a clone to sort
-            let rowsData = [...latestResults];
+        let selectedSorts = ['listed_desc'];
+        let selectedFilters = [];
+        let filterDebounceTimer = null;
 
-            // Sorting
-            rowsData.sort((a, b) => {
-                if (sortMode === 'listed_desc') return (b.ts || 0) - (a.ts || 0);
-                if (sortMode === 'score_desc') {
-                    const scA = a.top3 && a.top3.length ? a.top3[0].score : 0;
-                    const scB = b.top3 && b.top3.length ? b.top3[0].score : 0;
-                    return scB - scA;
+        function debouncedFilterAndSort() {
+            if (filterDebounceTimer) clearTimeout(filterDebounceTimer);
+            filterDebounceTimer = setTimeout(() => {
+                filterAndSortTable();
+            }, 130);
+        }
+
+        function initMultiSelects() {
+            renderSortMultiSelect();
+            renderFilterMultiSelect();
+            renderActiveChips();
+
+            document.addEventListener('click', (e) => {
+                if (!e.target.closest('#sort-multiselect')) {
+                    closeMultiSelect('sort');
                 }
-                if (sortMode === 'sold_desc') return (b.sold || 0) - (a.sold || 0);
-                if (sortMode === 'spread_desc') return (b.spread || -9999) - (a.spread || -9999);
-                if (sortMode === 'price_asc') return (a.price || 0) - (b.price || 0);
-                if (sortMode === 'price_desc') return (b.price || 0) - (a.price || 0);
+                if (!e.target.closest('#filter-multiselect')) {
+                    closeMultiSelect('filter');
+                }
+            });
+        }
+
+        function closeMultiSelect(kind) {
+            const trigger = document.getElementById(`${kind}-ms-trigger`);
+            const menu = document.getElementById(`${kind}-ms-menu`);
+            if (trigger) trigger.classList.remove('open');
+            if (menu) menu.classList.remove('open');
+        }
+
+        function toggleMultiSelect(kind, event) {
+            if (event) event.stopPropagation();
+            const other = kind === 'sort' ? 'filter' : 'sort';
+            closeMultiSelect(other);
+
+            const trigger = document.getElementById(`${kind}-ms-trigger`);
+            const menu = document.getElementById(`${kind}-ms-menu`);
+            if (trigger && menu) {
+                const willOpen = !menu.classList.contains('open');
+                trigger.classList.toggle('open', willOpen);
+                menu.classList.toggle('open', willOpen);
+            }
+        }
+
+        function renderSortMultiSelect() {
+            const container = document.getElementById('sort-ms-options');
+            const labelEl = document.getElementById('sort-ms-label');
+            const badgeEl = document.getElementById('sort-ms-badge');
+            if (!container || !labelEl) return;
+
+            container.innerHTML = SORT_OPTIONS.map(opt => {
+                const orderIdx = selectedSorts.indexOf(opt.value);
+                const checked = orderIdx !== -1;
+                const badge = checked && selectedSorts.length > 1
+                    ? `<span class="ms-order-badge">#${orderIdx + 1}</span>`
+                    : '';
+                return `
+                    <label class="ms-option ${checked ? 'selected' : ''}">
+                        <span class="ms-option-left">
+                            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleSortOption('${opt.value}')">
+                            <span>${opt.label}</span>
+                        </span>
+                        ${badge}
+                    </label>
+                `;
+            }).join('');
+
+            if (selectedSorts.length === 0) {
+                labelEl.innerText = 'Sort: Original Order';
+                if (badgeEl) badgeEl.style.display = 'none';
+            } else if (selectedSorts.length === 1) {
+                const opt = SORT_OPTIONS.find(o => o.value === selectedSorts[0]);
+                labelEl.innerText = `Sort: ${opt ? opt.label : selectedSorts[0]}`;
+                if (badgeEl) badgeEl.style.display = 'none';
+            } else {
+                const names = selectedSorts.map(v => {
+                    const opt = SORT_OPTIONS.find(o => o.value === v);
+                    return opt ? opt.shortLabel : v;
+                });
+                labelEl.innerText = `Sort: ${names.join(' + ')}`;
+                if (badgeEl) {
+                    badgeEl.innerText = selectedSorts.length;
+                    badgeEl.style.display = 'inline-block';
+                }
+            }
+        }
+
+        function renderFilterMultiSelect() {
+            const container = document.getElementById('filter-ms-options');
+            const labelEl = document.getElementById('filter-ms-label');
+            const badgeEl = document.getElementById('filter-ms-badge');
+            if (!container || !labelEl) return;
+
+            container.innerHTML = FILTER_OPTIONS.map(opt => {
+                const checked = selectedFilters.includes(opt.value);
+                return `
+                    <label class="ms-option ${checked ? 'selected' : ''}">
+                        <span class="ms-option-left">
+                            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleFilterOption('${opt.value}')">
+                            <span>${opt.label}</span>
+                        </span>
+                    </label>
+                `;
+            }).join('');
+
+            if (selectedFilters.length === 0) {
+                labelEl.innerText = 'Filter: All Listings';
+                if (badgeEl) badgeEl.style.display = 'none';
+            } else if (selectedFilters.length === 1) {
+                const opt = FILTER_OPTIONS.find(o => o.value === selectedFilters[0]);
+                labelEl.innerText = `Filter: ${opt ? opt.label : selectedFilters[0]}`;
+                if (badgeEl) badgeEl.style.display = 'none';
+            } else {
+                const names = selectedFilters.map(v => {
+                    const opt = FILTER_OPTIONS.find(o => o.value === v);
+                    return opt ? opt.shortLabel : v;
+                });
+                labelEl.innerText = `Filter: ${names.join(' + ')}`;
+                if (badgeEl) {
+                    badgeEl.innerText = selectedFilters.length;
+                    badgeEl.style.display = 'inline-block';
+                }
+            }
+        }
+
+        function toggleSortOption(val) {
+            const idx = selectedSorts.indexOf(val);
+            if (idx !== -1) {
+                selectedSorts.splice(idx, 1);
+            } else {
+                // Keep mutually exclusive price directions clean
+                if (val === 'price_asc') {
+                    selectedSorts = selectedSorts.filter(v => v !== 'price_desc');
+                } else if (val === 'price_desc') {
+                    selectedSorts = selectedSorts.filter(v => v !== 'price_asc');
+                }
+                selectedSorts.push(val);
+            }
+            renderSortMultiSelect();
+            renderActiveChips();
+            filterAndSortTable();
+        }
+
+        function toggleFilterOption(val) {
+            const idx = selectedFilters.indexOf(val);
+            if (idx !== -1) {
+                selectedFilters.splice(idx, 1);
+            } else {
+                selectedFilters.push(val);
+            }
+            renderFilterMultiSelect();
+            renderActiveChips();
+            filterAndSortTable();
+        }
+
+        function clearSortOptions() {
+            selectedSorts = [];
+            renderSortMultiSelect();
+            renderActiveChips();
+            filterAndSortTable();
+        }
+
+        function resetSortOptions() {
+            selectedSorts = ['listed_desc'];
+            renderSortMultiSelect();
+            renderActiveChips();
+            filterAndSortTable();
+        }
+
+        function clearFilterOptions() {
+            selectedFilters = [];
+            renderFilterMultiSelect();
+            renderActiveChips();
+            filterAndSortTable();
+        }
+
+        function resetAllToolbarControls() {
+            selectedSorts = ['listed_desc'];
+            selectedFilters = [];
+            const inc = document.getElementById('include-keyword');
+            const exc = document.getElementById('exclude-keyword');
+            if (inc) inc.value = '';
+            if (exc) exc.value = '';
+            renderSortMultiSelect();
+            renderFilterMultiSelect();
+            renderActiveChips();
+            filterAndSortTable();
+        }
+
+        function renderActiveChips() {
+            const bar = document.getElementById('active-chips-bar');
+            if (!bar) return;
+
+            const inc = (document.getElementById('include-keyword')?.value || '').trim();
+            const exc = (document.getElementById('exclude-keyword')?.value || '').trim();
+            const hasCustomSort = selectedSorts.length > 1 || (selectedSorts.length === 1 && selectedSorts[0] !== 'listed_desc') || selectedSorts.length === 0;
+
+            if (!hasCustomSort && selectedFilters.length === 0 && !inc && !exc) {
+                bar.style.display = 'none';
+                bar.innerHTML = '';
+                return;
+            }
+
+            let html = '<span class="active-chips-label">Active Criteria:</span>';
+
+            selectedSorts.forEach((val, idx) => {
+                const opt = SORT_OPTIONS.find(o => o.value === val);
+                const prefix = selectedSorts.length > 1 ? `Sort #${idx + 1}: ` : 'Sort: ';
+                html += `<span class="active-chip">${prefix}${escapeHtml(opt ? opt.label : val)} <button type="button" title="Remove" onclick="toggleSortOption('${val}')">×</button></span>`;
+            });
+
+            selectedFilters.forEach(val => {
+                const opt = FILTER_OPTIONS.find(o => o.value === val);
+                html += `<span class="active-chip filter-chip">Filter: ${escapeHtml(opt ? opt.label : val)} <button type="button" title="Remove" onclick="toggleFilterOption('${val}')">×</button></span>`;
+            });
+
+            if (inc) {
+                html += `<span class="active-chip filter-chip">Include: "${escapeHtml(inc)}" <button type="button" onclick="document.getElementById('include-keyword').value='';renderActiveChips();filterAndSortTable();">×</button></span>`;
+            }
+            if (exc) {
+                html += `<span class="active-chip filter-chip" style="border-color:#991b1b;background:rgba(153,27,27,0.22);color:#fecaca">Exclude: ${escapeHtml(exc)} <button type="button" onclick="document.getElementById('exclude-keyword').value='';renderActiveChips();filterAndSortTable();">×</button></span>`;
+            }
+
+            html += `<button type="button" class="ms-action-link" style="margin-left:auto" onclick="resetAllToolbarControls()">Reset All</button>`;
+
+            bar.innerHTML = html;
+            bar.style.display = 'flex';
+        }
+
+        function getSortMetric(item, sortKey) {
+            const top3 = item.top3 || [];
+            const topMatch = top3.length > 0 ? top3[0] : null;
+            if (sortKey === 'listed_desc') {
+                return { val: item.ts || 0, missing: !item.ts };
+            }
+            if (sortKey === 'score_desc') {
+                return { val: topMatch ? (topMatch.score || 0) : -1, missing: !topMatch };
+            }
+            if (sortKey === 'sold_desc') {
+                const hasSold = item.sold !== null && item.sold !== undefined && item.sold >= 0;
+                return { val: hasSold ? item.sold : -1, missing: !hasSold };
+            }
+            if (sortKey === 'spread_desc') {
+                const sp = (item.spread !== null && item.spread !== undefined)
+                    ? item.spread
+                    : (topMatch ? ((item.price || 0) - (topMatch.price || 0)) : null);
+                return { val: sp !== null ? sp : -999999, missing: sp === null };
+            }
+            if (sortKey === 'price_asc') {
+                const hasPr = item.price !== null && item.price !== undefined;
+                return { val: hasPr ? -item.price : -999999, missing: !hasPr };
+            }
+            if (sortKey === 'price_desc') {
+                const hasPr = item.price !== null && item.price !== undefined;
+                return { val: hasPr ? item.price : -999999, missing: !hasPr };
+            }
+            return { val: 0, missing: true };
+        }
+
+        function compareSingleSort(a, b, sortKey) {
+            const mA = getSortMetric(a, sortKey);
+            const mB = getSortMetric(b, sortKey);
+            if (mA.missing !== mB.missing) return mA.missing ? 1 : -1;
+            return mB.val - mA.val;
+        }
+
+        function computeNormalizedRanks(rows, sortKey) {
+            const n = rows.length;
+            const scores = new Array(n).fill(0);
+            if (n === 0) return scores;
+
+            const entries = rows.map((r, i) => ({ idx: i, ...getSortMetric(r, sortKey) }));
+
+            if (sortKey === 'score_desc') {
+                const valid = entries.filter(e => !e.missing);
+                if (!valid.length) return scores;
+                let minV = Infinity, maxV = -Infinity;
+                valid.forEach(e => { if (e.val < minV) minV = e.val; if (e.val > maxV) maxV = e.val; });
+                const span = maxV - minV;
+                valid.forEach(e => {
+                    const absNorm = Math.max(0, Math.min(1, (e.val - 35) / 65));
+                    const relNorm = span > 0 ? (e.val - minV) / span : 1.0;
+                    scores[e.idx] = 0.05 + 0.95 * (0.55 * absNorm + 0.45 * relNorm);
+                });
+                return scores;
+            }
+
+            if (sortKey === 'sold_desc') {
+                const pos = entries.filter(e => !e.missing && e.val > 0);
+                let maxPos = 0;
+                pos.forEach(e => { if (e.val > maxPos) maxPos = e.val; });
+                const denom = maxPos > 0 ? Math.log1p(maxPos) : 1;
+                entries.forEach(e => {
+                    if (e.missing) scores[e.idx] = 0.0;
+                    else if (e.val <= 0) scores[e.idx] = 0.02;
+                    else scores[e.idx] = 0.15 + 0.85 * (Math.log1p(e.val) / denom);
+                });
+                return scores;
+            }
+
+            if (sortKey === 'spread_desc') {
+                const valid = entries.filter(e => !e.missing);
+                if (!valid.length) return scores;
+                let maxPos = 0, minNeg = 0;
+                valid.forEach(e => {
+                    if (e.val > maxPos) maxPos = e.val;
+                    if (e.val < minNeg) minNeg = e.val;
+                });
+                const posDenom = maxPos > 0 ? Math.log1p(maxPos) : 1;
+                valid.forEach(e => {
+                    if (e.val > 0) {
+                        scores[e.idx] = 0.20 + 0.80 * (Math.log1p(e.val) / posDenom);
+                    } else if (minNeg < 0) {
+                        scores[e.idx] = 0.02 + 0.13 * (1 - (Math.abs(e.val) / Math.abs(minNeg)));
+                    } else {
+                        scores[e.idx] = 0.15;
+                    }
+                });
+                return scores;
+            }
+
+            // listed_desc, price_asc, price_desc -> smooth range normalization (log for price)
+            const valid = entries.filter(e => !e.missing);
+            if (!valid.length) return scores;
+            const useLogPrice = (sortKey === 'price_asc' || sortKey === 'price_desc');
+            const mapped = valid.map(e => ({
+                idx: e.idx,
+                v: useLogPrice ? (sortKey === 'price_asc' ? -Math.log1p(Math.max(0, -e.val)) : Math.log1p(Math.max(0, e.val))) : e.val
+            }));
+            let minV = Infinity, maxV = -Infinity;
+            mapped.forEach(m => { if (m.v < minV) minV = m.v; if (m.v > maxV) maxV = m.v; });
+            const span = maxV - minV;
+            mapped.forEach(m => {
+                scores[m.idx] = span > 0 ? (0.05 + 0.95 * ((m.v - minV) / span)) : 1.0;
+            });
+            return scores;
+        }
+
+        function sortRowsData(rows) {
+            if (!rows.length || selectedSorts.length === 0) return rows;
+
+            if (selectedSorts.length === 1) {
+                const key = selectedSorts[0];
+                return rows.sort((a, b) => compareSingleSort(a, b, key));
+            }
+
+            // Multi-select composite ranking using tie-aware percentile normalization + gentle priority weights
+            const rankMatrix = selectedSorts.map(k => computeNormalizedRanks(rows, k));
+            const numKeys = selectedSorts.length;
+            const weights = selectedSorts.map((_, pos) => 1.0 + (numKeys - 1 - pos) * 0.15);
+            const totalWeight = weights.reduce((acc, w) => acc + w, 0);
+
+            const scored = rows.map((item, idx) => {
+                let composite = 0;
+                for (let kIdx = 0; kIdx < numKeys; kIdx++) {
+                    composite += rankMatrix[kIdx][idx] * weights[kIdx];
+                }
+                return { item, composite: composite / totalWeight };
+            });
+
+            scored.sort((a, b) => {
+                const diff = b.composite - a.composite;
+                if (Math.abs(diff) > 1e-6) return diff;
+                for (let kIdx = 0; kIdx < numKeys; kIdx++) {
+                    const tie = compareSingleSort(a.item, b.item, selectedSorts[kIdx]);
+                    if (tie !== 0) return tie;
+                }
                 return 0;
             });
 
+            return scored.map(s => s.item);
+        }
+
+        function itemMatchesFilters(it, includeKeyword, excludeKeywords) {
+            const titleLower = (it.title || '').toLowerCase();
+            const sellerLower = (it.seller || '').toLowerCase();
+            const textContent = `${titleLower} ${sellerLower}`;
+
+            if (includeKeyword && !textContent.includes(includeKeyword)) return false;
+            if (excludeKeywords.some(w => textContent.includes(w))) return false;
+
+            if (selectedFilters.length === 0) return true;
+
+            const top3 = it.top3 || [];
+            const topMatch = top3.length > 0 ? top3[0] : null;
+            const score = topMatch ? (topMatch.score || 0) : 0;
+            const soldNum = (it.sold !== null && it.sold !== undefined) ? it.sold : -1;
+            const spread = (it.spread !== null && it.spread !== undefined)
+                ? it.spread
+                : (topMatch ? ((it.price || 0) - (topMatch.price || 0)) : -999);
+
+            for (const f of selectedFilters) {
+                if (f === 'has_ali' && !topMatch) return false;
+                if (f === 'ali_70' && (!topMatch || score < 70.0)) return false;
+                if (f === 'ali_80' && (!topMatch || score < 80.0)) return false;
+                if (f === 'sold_only' && soldNum < 0) return false;
+                if (f === 'hot_5' && soldNum < 5) return false;
+                if (f === 'profitable_only' && (!topMatch || spread <= 0)) return false;
+                if (f === 'trusted_only' && (!topMatch || (!topMatch.choice && !topMatch.trusted))) return false;
+            }
+            return true;
+        }
+
+        // Filter and Sort Table
+        function filterAndSortTable() {
+            const tbody = document.getElementById('table-body');
+            if (!tbody) return;
+
+            const includeKeyword = (document.getElementById('include-keyword')?.value || '').toLowerCase().trim();
+            const excludeKeywords = (document.getElementById('exclude-keyword')?.value || '').toLowerCase().split(',').map(s => s.trim()).filter(Boolean);
+
+            renderActiveChips();
+
+            // Filter first so composite sort ranks across matching items
+            let filtered = latestResults.filter(it => itemMatchesFilters(it, includeKeyword, excludeKeywords));
+            let rowsData = sortRowsData(filtered);
+
+            const frag = document.createDocumentFragment();
             let visibleCount = 0;
 
             rowsData.forEach((it, idx) => {
-                const titleLower = (it.title || '').toLowerCase();
-                const sellerLower = (it.seller || '').toLowerCase();
-                const textContent = `${titleLower} ${sellerLower}`;
-
-                // Filter keyword inclusion
-                if (includeKeyword && !textContent.includes(includeKeyword)) return;
-
-                // Filter keyword exclusion
-                if (excludeKeywords.some(w => textContent.includes(w))) return;
+                visibleCount++;
 
                 const top3 = it.top3 || [];
                 const topMatch = top3.length > 0 ? top3[0] : null;
                 const score = topMatch ? topMatch.score : 0;
-                const hasAli = top3.length > 0 ? 1 : 0;
                 const soldNum = it.sold !== null && it.sold !== undefined ? it.sold : -1;
-                const spread = it.spread !== null && it.spread !== undefined ? it.spread : -999;
-
-                // Preset filter
-                if (presetFilter === 'ali_70' && (!topMatch || score < 70.0)) return;
-                if (presetFilter === 'sold_only' && soldNum < 0) return;
-                if (presetFilter === 'profitable_only' && spread <= 0) return;
-
-                visibleCount++;
 
                 // Build Row HTML
                 const tr = document.createElement('tr');
@@ -2423,7 +3410,9 @@ https://www.ebay.co.uk/itm/196612847952 0 sold`;
                     const spCls = sp > 0 ? 'ppos' : 'pneg';
                     spreadHtml = `<span id="asp-${it.id}" class="${spCls}">${cur}${sp >= 0 ? '+' : ''}${sp.toFixed(2)}</span>`;
 
-                    const trBadge = topMatch.trusted ? `<span class="tbadge">★ Choice/Top</span>` : '';
+                    const trBadge = topMatch.choice
+                        ? `<span class="tbadge">★ Choice</span>`
+                        : (topMatch.trusted ? `<span class="tbadge">★ Top Sold</span>` : '');
                     
                     let tabBtns = '';
                     if (top3.length > 1) {
@@ -2462,9 +3451,11 @@ https://www.ebay.co.uk/itm/196612847952 0 sold`;
                     <td class="c">${supplierHtml}</td>
                 `;
 
-                tbody.appendChild(tr);
+                frag.appendChild(tr);
             });
 
+            tbody.innerHTML = '';
+            tbody.appendChild(frag);
             document.getElementById('visible-count').innerText = visibleCount;
         }
 
@@ -2506,7 +3497,7 @@ https://www.ebay.co.uk/itm/196612847952 0 sold`;
             const metaEl = document.getElementById(`ameta-${itemId}`);
             if (metaEl) {
                 const scCls = m.score >= 80 ? 'mhigh' : (m.score >= 70 ? 'mmid' : 'mlow');
-                const trBadge = m.trusted ? '<span class="tbadge">★ Choice/Top</span>' : '';
+                const trBadge = m.choice ? '<span class="tbadge">★ Choice</span>' : (m.trusted ? '<span class="tbadge">★ Top Sold</span>' : '');
                 metaEl.innerHTML = `${trBadge}<span class="mbadge ${scCls}">${m.score}%</span> | Sold: ${m.vol}`;
             }
 
@@ -2552,20 +3543,22 @@ https://www.ebay.co.uk/itm/196612847952 0 sold`;
                 }
 
                 const top3 = it.top3 || [];
-                let ai = '<div class="noimg">No Match</div>', ap = '-', sph = '-', sup = '-', ha = 0, sc = 0;
+                let ai = '<div class="noimg">No Match</div>', ap = '-', sph = '-', sup = '-', ha = 0, sc = 0, spAttr = '', trAttr = 0;
 
                 if (top3.length > 0) {
                     ha = 1;
                     const a = top3[0];
                     const at = escapeHtml(a.title || '');
                     sc = a.score || 0;
+                    trAttr = (a.choice || a.trusted) ? 1 : 0;
                     const sc_cls = sc >= 80 ? 'mhigh' : (sc >= 70 ? 'mmid' : 'mlow');
                     ai = `<img id="aimg-${i}" src="${a.img}" data-large="${a.img}" data-title="Ali (${sc}% Match): ${at}" class="thumb al" onclick="openZ(this)">`;
                     const w_tag = a.welcome_adj ? ' <span title="Adjusted from Welcome Deal" style="font-size:10px;color:#94a3b8">*</span>' : '';
                     ap = `<span id="apr-${i}">${itemCur}${(a.price || 0).toFixed(2)}${w_tag}</span>`;
                     const sp = (it.price || 0) - (a.price || 0);
+                    spAttr = sp.toFixed(2);
                     sph = `<span id="asp-${i}" class="${sp > 0 ? 'ppos' : 'pneg'}">${itemCur}${sp >= 0 ? '+' : ''}${sp.toFixed(2)}</span>`;
-                    const tr_badge = a.trusted ? '<span class="tbadge">★ Choice/Top</span> ' : '';
+                    const tr_badge = a.choice ? '<span class="tbadge">★ Choice</span> ' : (a.trusted ? '<span class="tbadge">★ Top Sold</span> ' : '');
 
                     let btns = '';
                     if (top3.length > 1) {
@@ -2585,7 +3578,7 @@ https://www.ebay.co.uk/itm/196612847952 0 sold`;
                 }
 
                 return `
-                    <tr data-listed="${it.ts || 0}" data-sold="${sv}" data-price="${it.price || 0}" data-hasali="${ha}" data-score="${sc}">
+                    <tr data-listed="${it.ts || 0}" data-sold="${sv}" data-price="${it.price || 0}" data-hasali="${ha}" data-score="${sc}" data-spread="${spAttr}" data-trusted="${trAttr}">
                         <td class="c rnum">${i}</td>
                         <td class="c">${ei}</td>
                         <td class="c">${ai}</td>
@@ -2612,7 +3605,18 @@ https://www.ebay.co.uk/itm/196612847952 0 sold`;
         body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;margin:0;padding:20px;background:#0f172a;color:#f8fafc}
         .top{background:linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);color:#fff;padding:18px 24px;border-radius:12px;margin-bottom:16px;box-shadow:0 4px 20px rgba(0,0,0,0.3)}
         .ctrls{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px;align-items:center}
-        .ctrls input,.ctrls select{padding:8px 12px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#f8fafc;font-size:13px}
+        .ctrls input{padding:8px 12px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#f8fafc;font-size:13px}
+        .ms{position:relative;display:inline-block}
+        .ms-btn{padding:8px 12px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#f8fafc;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-width:210px;justify-content:space-between}
+        .ms-btn:hover{border-color:#60a5fa}
+        .ms-pop{display:none;position:absolute;top:calc(100% + 6px);left:0;min-width:260px;background:#0f172a;border:1px solid #334155;border-radius:10px;padding:6px;z-index:100;box-shadow:0 12px 28px rgba(0,0,0,0.6)}
+        .ms-pop.open{display:block}
+        .ms-hd{display:flex;justify-content:space-between;align-items:center;padding:4px 8px 6px;border-bottom:1px solid #1e293b;font-size:11px;color:#94a3b8;font-weight:700}
+        .ms-lnk{background:none;border:none;color:#60a5fa;cursor:pointer;font-size:11px;font-weight:600}
+        .ms-opt{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 8px;border-radius:6px;cursor:pointer;font-size:12.5px;color:#e2e8f0}
+        .ms-opt:hover{background:rgba(59,130,246,0.15)}
+        .ms-opt label{display:flex;align-items:center;gap:8px;cursor:pointer;flex:1}
+        .ms-ord{background:#2563eb;color:#fff;padding:1px 5px;border-radius:4px;font-size:10px;font-weight:700}
         .stats-bar{display:flex;gap:16px;margin-top:12px;flex-wrap:wrap;font-size:13px;color:#94a3b8}
         .stat-item{background:rgba(255,255,255,0.08);padding:4px 10px;border-radius:6px;color:#e2e8f0}
         .stat-item b{color:#38bdf8}
@@ -2669,20 +3673,28 @@ https://www.ebay.co.uk/itm/196612847952 0 sold`;
             <span class="stat-item">Execution Time: <b>${summary.elapsed_seconds || 0}s</b></span>
         </div>
         <div class="ctrls">
-            <select id="ss" onchange="flt()">
-                <option value="listed_desc">Sort: Most Recently Listed</option>
-                <option value="score_desc">Sort: Best Visual Match %</option>
-                <option value="sold_desc">Sort: Most Sold</option>
-                <option value="price_asc">Sort: Price Low to High</option>
-                <option value="price_desc">Sort: Price High to Low</option>
-            </select>
+            <div class="ms" id="ms-sort">
+                <button type="button" class="ms-btn" onclick="tglMs('sort', event)">
+                    <span id="ms-sort-lbl">Sort: Most Recently Listed</span>
+                    <span>▼</span>
+                </button>
+                <div class="ms-pop" id="ms-sort-pop" onclick="event.stopPropagation()">
+                    <div class="ms-hd"><span>MULTI-SORT / COMBINE</span><div><button type="button" class="ms-lnk" onclick="clrS()">Clear</button> <button type="button" class="ms-lnk" onclick="rstS()">Default</button></div></div>
+                    <div id="ms-sort-opts"></div>
+                </div>
+            </div>
             <input type="text" id="ib" onkeyup="flt()" placeholder="Search title keyword...">
             <input type="text" id="eb" onkeyup="flt()" placeholder="Exclude keywords (comma separated)..." style="background:#451a1a;color:#fecaca;border-color:#7f1d1d">
-            <select id="sf" onchange="flt()">
-                <option value="all">Filter: All Listings</option>
-                <option value="ali_70">Filter: Only 70%+ AliExpress Matches</option>
-                <option value="sold_only">Filter: Only With Sold Data</option>
-            </select>
+            <div class="ms" id="ms-flt">
+                <button type="button" class="ms-btn" onclick="tglMs('flt', event)">
+                    <span id="ms-flt-lbl">Filter: All Listings</span>
+                    <span>▼</span>
+                </button>
+                <div class="ms-pop" id="ms-flt-pop" onclick="event.stopPropagation()">
+                    <div class="ms-hd"><span>MULTI-FILTER</span><button type="button" class="ms-lnk" onclick="clrF()">Clear All</button></div>
+                    <div id="ms-flt-opts"></div>
+                </div>
+            </div>
         </div>
     </div>
     <div class="wrap">
@@ -2714,6 +3726,66 @@ https://www.ebay.co.uk/itm/196612847952 0 sold`;
         </div>
     </div>
     <script` + `>
+        const S_OPTS = [
+            ['listed_desc','Most Recently Listed'],
+            ['score_desc','Best Visual Match %'],
+            ['sold_desc','Most Sold'],
+            ['spread_desc','Highest Profit Spread'],
+            ['price_asc','Price Low to High'],
+            ['price_desc','Price High to Low']
+        ];
+        const F_OPTS = [
+            ['ali_70','70%+ Visual Match'],
+            ['ali_80','80%+ High Visual Match'],
+            ['sold_only','Only With Sold Data'],
+            ['hot_5','Hot Selling (≥ 5 Sold)'],
+            ['profitable_only','Profitable Spread (> 0)'],
+            ['trusted_only','Choice / Top Seller (★)'],
+            ['has_ali','Has AliExpress Match']
+        ];
+        let selS = ['listed_desc'], selF = [];
+        document.addEventListener('click', () => {
+            document.getElementById('ms-sort-pop')?.classList.remove('open');
+            document.getElementById('ms-flt-pop')?.classList.remove('open');
+        });
+        function tglMs(k, ev){
+            if(ev) ev.stopPropagation();
+            const o = k === 'sort' ? 'flt' : 'sort';
+            document.getElementById('ms-' + o + '-pop').classList.remove('open');
+            document.getElementById('ms-' + k + '-pop').classList.toggle('open');
+        }
+        function rndMs(){
+            document.getElementById('ms-sort-opts').innerHTML = S_OPTS.map(([v,l]) => {
+                const i = selS.indexOf(v), c = i !== -1;
+                const b = c && selS.length > 1 ? '<span class="ms-ord">#'+(i+1)+'</span>' : '';
+                return '<div class="ms-opt"><label><input type="checkbox" '+(c?'checked':'')+' onchange="tgS(\\''+v+'\\')">'+l+'</label>'+b+'</div>';
+            }).join('');
+            document.getElementById('ms-sort-lbl').innerText = selS.length === 0 ? 'Sort: Default' : (selS.length === 1 ? 'Sort: ' + S_OPTS.find(x=>x[0]===selS[0])[1] : 'Sort ('+selS.length+'): ' + selS.map(v=>S_OPTS.find(x=>x[0]===v)[1]).join(' + '));
+            document.getElementById('ms-flt-opts').innerHTML = F_OPTS.map(([v,l]) => {
+                const c = selF.includes(v);
+                return '<div class="ms-opt"><label><input type="checkbox" '+(c?'checked':'')+' onchange="tgF(\\''+v+'\\')">'+l+'</label></div>';
+            }).join('');
+            document.getElementById('ms-flt-lbl').innerText = selF.length === 0 ? 'Filter: All Listings' : (selF.length === 1 ? 'Filter: ' + F_OPTS.find(x=>x[0]===selF[0])[1] : 'Filter ('+selF.length+'): ' + selF.map(v=>F_OPTS.find(x=>x[0]===v)[1]).join(' + '));
+        }
+        function tgS(v){
+            const i = selS.indexOf(v);
+            if(i !== -1) selS.splice(i,1);
+            else {
+                if(v==='price_asc') selS = selS.filter(x=>x!=='price_desc');
+                if(v==='price_desc') selS = selS.filter(x=>x!=='price_asc');
+                selS.push(v);
+            }
+            rndMs(); flt();
+        }
+        function tgF(v){
+            const i = selF.indexOf(v);
+            if(i !== -1) selF.splice(i,1); else selF.push(v);
+            rndMs(); flt();
+        }
+        function clrS(){ selS = []; rndMs(); flt(); }
+        function rstS(){ selS = ['listed_desc']; rndMs(); flt(); }
+        function clrF(){ selF = []; rndMs(); flt(); }
+        rndMs();
         function openZ(el){
             document.getElementById('zi').src = el.dataset.large;
             document.getElementById('zt').innerText = el.dataset.title;
@@ -2743,49 +3815,129 @@ https://www.ebay.co.uk/itm/196612847952 0 sold`;
             const urlEl = document.getElementById('aurl-' + rowId);
             if (urlEl) urlEl.href = m.url;
             const cls = m.score >= 80 ? 'mhigh' : (m.score >= 70 ? 'mmid' : 'mlow');
-            const trBadge = m.trusted ? '<span class="tbadge">★ Choice/Top</span> ' : '';
+            const trBadge = m.choice ? '<span class="tbadge">★ Choice</span> ' : (m.trusted ? '<span class="tbadge">★ Top Sold</span> ' : '');
             const metaEl = document.getElementById('ameta-' + rowId);
             if (metaEl) metaEl.innerHTML = trBadge + '<span class="mbadge ' + cls + '">' + m.score + '%</span> | Sold: ' + m.vol;
             const row = btn.closest('tr');
-            if (row) row.dataset.score = m.score;
+            if (row) {
+                row.dataset.score = m.score;
+                row.dataset.spread = sp.toFixed(2);
+                row.dataset.trusted = (m.choice || m.trusted) ? 1 : 0;
+            }
             wrap.querySelectorAll('.mtab').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
+        }
+        function mVal(r, k){
+            if(k==='listed_desc'){ const v=parseFloat(r.dataset.listed)||0; return {val:v, miss:!v}; }
+            if(k==='score_desc'){ const ha=parseInt(r.dataset.hasali)||0; return {val:parseFloat(r.dataset.score)||0, miss:!ha}; }
+            if(k==='sold_desc'){ const v=parseInt(r.dataset.sold); return {val:v>=0?v:-1, miss:isNaN(v)||v<0}; }
+            if(k==='spread_desc'){ const raw=r.dataset.spread; const v=parseFloat(raw); return {val:isNaN(v)?-999999:v, miss:raw===''||isNaN(v)}; }
+            if(k==='price_asc'){ const v=parseFloat(r.dataset.price); return {val:isNaN(v)?-999999:-v, miss:isNaN(v)}; }
+            if(k==='price_desc'){ const v=parseFloat(r.dataset.price); return {val:isNaN(v)?-999999:v, miss:isNaN(v)}; }
+            return {val:0, miss:true};
+        }
+        function nRanks(rs, k){
+            const n = rs.length, out = new Array(n).fill(0);
+            if(!n) return out;
+            const es = rs.map((r,i)=>({i, ...mVal(r,k)}));
+            if(k==='score_desc'){
+                const val = es.filter(e=>!e.miss); if(!val.length) return out;
+                let mn=Infinity, mx=-Infinity; val.forEach(e=>{if(e.val<mn)mn=e.val;if(e.val>mx)mx=e.val;});
+                const sp = mx-mn;
+                val.forEach(e=>{
+                    const an = Math.max(0, Math.min(1, (e.val-35)/65));
+                    const rn = sp>0 ? (e.val-mn)/sp : 1;
+                    out[e.i] = 0.05 + 0.95*(0.55*an + 0.45*rn);
+                });
+                return out;
+            }
+            if(k==='sold_desc'){
+                let mp=0; es.forEach(e=>{if(!e.miss && e.val>mp)mp=e.val;});
+                const dn = mp>0 ? Math.log1p(mp) : 1;
+                es.forEach(e=>{
+                    if(e.miss) out[e.i]=0;
+                    else if(e.val<=0) out[e.i]=0.02;
+                    else out[e.i]=0.15 + 0.85*(Math.log1p(e.val)/dn);
+                });
+                return out;
+            }
+            if(k==='spread_desc'){
+                const val = es.filter(e=>!e.miss); if(!val.length) return out;
+                let mp=0, mn=0; val.forEach(e=>{if(e.val>mp)mp=e.val;if(e.val<mn)mn=e.val;});
+                const dn = mp>0 ? Math.log1p(mp) : 1;
+                val.forEach(e=>{
+                    if(e.val>0) out[e.i]=0.20 + 0.80*(Math.log1p(e.val)/dn);
+                    else if(mn<0) out[e.i]=0.02 + 0.13*(1-(Math.abs(e.val)/Math.abs(mn)));
+                    else out[e.i]=0.15;
+                });
+                return out;
+            }
+            const val = es.filter(e=>!e.miss); if(!val.length) return out;
+            const lp = (k==='price_asc' || k==='price_desc');
+            const mp = val.map(e=>({i:e.i, v:lp?(k==='price_asc'?-Math.log1p(Math.max(0,-e.val)):Math.log1p(Math.max(0,e.val))):e.val}));
+            let mn=Infinity, mx=-Infinity; mp.forEach(m=>{if(m.v<mn)mn=m.v;if(m.v>mx)mx=m.v;});
+            const sp = mx-mn;
+            mp.forEach(m=>{ out[m.i] = sp>0 ? (0.05 + 0.95*((m.v-mn)/sp)) : 1; });
+            return out;
         }
         function flt(){
             const tb = document.getElementById('tb');
             const rs = Array.from(tb.querySelectorAll('tr'));
-            const sm = document.getElementById('ss').value;
             const iq = document.getElementById('ib').value.toLowerCase().trim();
             const ew = document.getElementById('eb').value.toLowerCase().split(',').map(w => w.trim()).filter(Boolean);
-            const fm = document.getElementById('sf').value;
 
-            rs.sort((a,b) => {
-                if (sm === 'listed_desc') return (b.dataset.listed || 0) - (a.dataset.listed || 0);
-                if (sm === 'score_desc') return (b.dataset.score || 0) - (a.dataset.score || 0);
-                if (sm === 'sold_desc') return (b.dataset.sold || 0) - (a.dataset.sold || 0);
-                if (sm === 'price_asc') return (a.dataset.price || 0) - (b.dataset.price || 0);
-                return (b.dataset.price || 0) - (a.dataset.price || 0);
-            });
-
-            let c = 0;
+            const vis = [], hid = [];
             rs.forEach(r => {
                 const t = r.innerText.toLowerCase();
                 const sv = parseInt(r.dataset.sold);
                 const ha = parseInt(r.dataset.hasali);
                 const sc = parseFloat(r.dataset.score) || 0;
-                const ok = (!iq || t.includes(iq)) &&
-                           (!ew.some(w => t.includes(w))) &&
-                           (fm === 'all' || (fm === 'ali_70' && ha === 1 && sc >= 70.0) || (fm === 'sold_only' && sv >= 0));
-                r.style.display = ok ? '' : 'none';
+                const sp = parseFloat(r.dataset.spread);
+                const tr = parseInt(r.dataset.trusted) || 0;
+                let ok = (!iq || t.includes(iq)) && (!ew.some(w => t.includes(w)));
                 if(ok){
-                    c++;
-                    const numEl = r.querySelector('.rnum');
-                    if (numEl) numEl.innerText = c;
+                    for(const f of selF){
+                        if(f==='has_ali' && ha!==1){ ok=false; break; }
+                        if(f==='ali_70' && (ha!==1 || sc<70)){ ok=false; break; }
+                        if(f==='ali_80' && (ha!==1 || sc<80)){ ok=false; break; }
+                        if(f==='sold_only' && (isNaN(sv) || sv<0)){ ok=false; break; }
+                        if(f==='hot_5' && (isNaN(sv) || sv<5)){ ok=false; break; }
+                        if(f==='profitable_only' && (ha!==1 || isNaN(sp) || sp<=0)){ ok=false; break; }
+                        if(f==='trusted_only' && (ha!==1 || tr!==1)){ ok=false; break; }
+                    }
                 }
-                tb.appendChild(r);
+                r.style.display = ok ? '' : 'none';
+                if(ok) vis.push(r); else hid.push(r);
             });
+
+            if(selS.length === 1){
+                const k = selS[0];
+                vis.sort((a,b) => { const ma=mVal(a,k), mb=mVal(b,k); if(ma.miss!==mb.miss) return ma.miss?1:-1; return mb.val-ma.val; });
+            } else if(selS.length > 1){
+                const mat = selS.map(k => nRanks(vis, k));
+                const nk = selS.length, ws = selS.map((_,p) => 1+(nk-1-p)*0.15), tw = ws.reduce((a,b)=>a+b,0);
+                const scs = vis.map((r,idx) => {
+                    let s=0; for(let k=0;k<nk;k++) s += mat[k][idx]*ws[k];
+                    return {r, c:s/tw};
+                });
+                scs.sort((a,b) => {
+                    const d = b.c - a.c; if(Math.abs(d)>1e-6) return d;
+                    for(const k of selS){ const ma=mVal(a.r,k), mb=mVal(b.r,k); if(ma.miss!==mb.miss) return ma.miss?1:-1; const diff=mb.val-ma.val; if(diff!==0) return diff; }
+                    return 0;
+                });
+                vis.length = 0; scs.forEach(x => vis.push(x.r));
+            }
+
+            const frag = document.createDocumentFragment();
+            vis.forEach((r, idx) => {
+                const numEl = r.querySelector('.rnum');
+                if (numEl) numEl.innerText = idx + 1;
+                frag.appendChild(r);
+            });
+            hid.forEach(r => frag.appendChild(r));
+            tb.appendChild(frag);
             const vcEl = document.getElementById('vc');
-            if (vcEl) vcEl.innerText = c;
+            if (vcEl) vcEl.innerText = vis.length;
         }
     <` + `/script>
 </body>

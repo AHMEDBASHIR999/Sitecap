@@ -63,6 +63,7 @@ class EbayResearchRunAPIView(View):
         ali_token = payload.get("ali_token")
         max_items = payload.get("max_items")
         batch_info = payload.get("batch_info")
+        supplier_mode = payload.get("supplier_mode", "choice_first")
 
         if not raw_links or not str(raw_links).strip():
             return JsonResponse({
@@ -85,7 +86,8 @@ class EbayResearchRunAPIView(View):
                 ali_token=ali_token,
                 max_items=max_items,
                 log_callback=log_collector,
-                batch_info=batch_info
+                batch_info=batch_info,
+                supplier_mode=supplier_mode
             )
             result["logs"] = logs
             return JsonResponse(result, safe=False)
